@@ -40,11 +40,11 @@
             this.label2 = new System.Windows.Forms.Label();
             this.chkbRememberMe = new System.Windows.Forms.CheckBox();
             this.txtPassword = new System.Windows.Forms.TextBox();
+            this.txtUserName = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
-            this.txtUserName = new System.Windows.Forms.TextBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
@@ -177,7 +177,17 @@
             this.txtPassword.PasswordChar = '*';
             this.txtPassword.Size = new System.Drawing.Size(274, 39);
             this.txtPassword.TabIndex = 1;
+            this.txtPassword.Tag = "";
             this.txtPassword.UseSystemPasswordChar = true;
+            // 
+            // txtUserName
+            // 
+            this.txtUserName.Location = new System.Drawing.Point(110, 229);
+            this.txtUserName.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
+            this.txtUserName.Multiline = true;
+            this.txtUserName.Name = "txtUserName";
+            this.txtUserName.Size = new System.Drawing.Size(274, 39);
+            this.txtUserName.TabIndex = 0;
             // 
             // label1
             // 
@@ -228,15 +238,6 @@
             this.splitContainer1.Size = new System.Drawing.Size(817, 538);
             this.splitContainer1.SplitterDistance = 385;
             this.splitContainer1.TabIndex = 3;
-            // 
-            // txtUserName
-            // 
-            this.txtUserName.Location = new System.Drawing.Point(110, 229);
-            this.txtUserName.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
-            this.txtUserName.Multiline = true;
-            this.txtUserName.Name = "txtUserName";
-            this.txtUserName.Size = new System.Drawing.Size(274, 39);
-            this.txtUserName.TabIndex = 0;
             // 
             // frmLogin
             // 

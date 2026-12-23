@@ -91,6 +91,7 @@
     <Compile Include="Applications\Release Detained License\frmListDetain.Designer.cs">
       <DependentUpon>frmListDetain.cs</DependentUpon>
     </Compile>
+    <Compile Include="Global Classes\clsRegistrySettings.cs" />
     <Compile Include="License\Detained License\frmDetainLicenseApplication.cs">
       <SubType>Form</SubType>
     </Compile>

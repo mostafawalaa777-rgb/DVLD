@@ -1,17 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using DVLD_Buisness;
 using DVLD_Buisness.Users;
 using DVLD_Presentation.Global_Classes;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace DVLD_Presentation.Users
 {
@@ -53,33 +45,53 @@ namespace DVLD_Presentation.Users
             this.Close();
         }
         private void btnLogin_Click(object sender, EventArgs e)
-        { 
+        {
             if (_LoginToSystem())
             {
-                Properties.Settings.Default.Password = txtPassword.Text;
-                Properties.Settings.Default.Username = txtUserName.Text ;
-                Properties.Settings.Default.RememberMe = chkbRememberMe.Checked;
                 if (chkbRememberMe.Checked)
                 {
-                    Properties.Settings.Default.Save();
+                    clsRegistrySettings.SaveCredentials(txtUserName.Text.Trim(), txtPassword.Text.Trim());
                 }
-                else 
+                else
                 {
-                    Properties.Settings.Default.Password = "";
-                    Properties.Settings.Default.Username = "";
-                    Properties.Settings.Default.Save();
-                    txtPassword.Text = "";
-                    txtUserName.Text = "";
+                    clsRegistrySettings.DeleteCredentials();
                 }
                 clsGlobal.CurrentUser = _User;
-                
+
                 Form frm = new frmMain(this);
-                frm.ShowDialog();   
+                frm.ShowDialog();
+                _LoadStoredCredentials();
+
             }
         }
+        //private void btnLogin_Click(object sender, EventArgs e)
+        //{
+        //    if (_LoginToSystem())
+        //        {
+        //            Properties.Settings.Default.Password = txtPassword.Text;
+        //            Properties.Settings.Default.Username = txtUserName.Text;
+        //            Properties.Settings.Default.RememberMe = chkbRememberMe.Checked;
+        //            if (chkbRememberMe.Checked)
+        //            {
+        //                Properties.Settings.Default.Save();
+        //            }
+        //            else
+        //            {
+        //                Properties.Settings.Default.Password = "";
+        //                Properties.Settings.Default.Username = "";
+        //                Properties.Settings.Default.Save();
+        //                txtPassword.Text = "";
+        //                txtUserName.Text = "";
+        //            }
+        //            clsGlobal.CurrentUser = _User;
+
+        //            Form frm = new frmMain(this);
+        //            frm.ShowDialog();
+        //        }   
+        //}
         private bool _LoginToSystem()
-        {  
-            if (!string.IsNullOrEmpty(txtPassword.Text.Trim()) && !string.IsNullOrEmpty(txtUserName.Text.Trim()) )
+        {
+            if (!string.IsNullOrEmpty(txtPassword.Text.Trim()) && !string.IsNullOrEmpty(txtUserName.Text.Trim()))
             {
                 if (!clsUser.IsUserExist(txtPassword.Text, txtUserName.Text))
                 {
@@ -97,33 +109,50 @@ namespace DVLD_Presentation.Users
                     }
                     clsGlobal.CurrentUser = _User;
                 }
-            }     
+            }
             else
             {
                 MessageBox.Show("This field is required!", "error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
             return true;
-          
+
+        }
+
+        private void _LoadStoredCredentials()
+        {
+            txtUserName.Text = clsRegistrySettings.GetUsername();
+            txtPassword.Text = clsRegistrySettings.GetPassword();
+
+            chkbRememberMe.Checked = !string.IsNullOrEmpty(txtUserName.Text) &&
+                                     !string.IsNullOrEmpty(txtPassword.Text);
         }
         private void frmLogin_Load(object sender, EventArgs e)
         {
-            chkbRememberMe.Checked = Properties.Settings.Default.RememberMe;
-            if (chkbRememberMe.Checked)
-            {
-                txtPassword.Text = Properties.Settings.Default.Password;
-                txtUserName.Text = Properties.Settings.Default.Username;
-            }
-            else
-            {
-                Properties.Settings.Default.Password = "";
-                Properties.Settings.Default.Username = "";
-                Properties.Settings.Default.Save();
-            }
+            _LoadStoredCredentials();
+
+        }
+
+
+            //private void frmLoginn_Load(object sender, EventArgs e)
+            //{
+
+            //    chkbRememberMe.Checked = Properties.Settings.Default.RememberMe;
+            //    if (chkbRememberMe.Checked)
+            //    {
+            //        txtPassword.Text = Properties.Settings.Default.Password;
+            //        txtUserName.Text = Properties.Settings.Default.Username;
+            //    }
+            //    else
+            //    {
+            //        Properties.Settings.Default.Password = "";
+            //        Properties.Settings.Default.Username = "";
+            //        Properties.Settings.Default.Save();
+            //    } 
+            //}
         }
     }
-} 
 
 
-      
-    
+
+
